@@ -1,0 +1,40 @@
+# Rendered by dev.sh for the selected standalone/monorepo service.
+root = "."
+tmp_dir = "__SESSION__"
+env_files = []
+
+[build]
+cmd = "go build -o __SESSION__/server ./__SERVICE__/cmd/server"
+# Air v1.65.1 removes its entrypoint on rebuild/shutdown. Only the
+# disposable binary is an entrypoint; the tracked launcher survives errors.
+entrypoint = ["./__SESSION__/server"]
+full_bin = "exec bash ./__SERVICE__/tools/air/run-service.sh __SERVICE__ __SESSION__"
+include_dir = [__WATCH_DIRS__]
+include_file = ["go.mod", "go.sum", "__SERVICE__/sqlc.yaml"]
+include_ext = ["go", "tpl", "tmpl", "gohtml", "html", "sql", "proto", "yaml", "yml", "json"]
+exclude_dir = [".air", "vendor", "__SERVICE__/deploy", "__SERVICE__/infrastructure", "__SERVICE__/third_party", "__SERVICE__/tools"]
+# Air matches absolute paths: do not exclude directory-name regexes (e.g. /tmp).
+exclude_regex = ['_test\.go$', '\.log$', '\.out$']
+exclude_unchanged = true
+follow_symlink = false
+poll = false
+delay = 300
+stop_on_error = true
+send_interrupt = true
+# The Fx shutdown context is seven seconds.
+kill_delay = "8s"
+rerun = false
+log = "build-errors.log"
+
+[log]
+time = true
+
+[misc]
+clean_on_exit = true
+
+[screen]
+clear_on_rebuild = false
+keep_scroll = true
+
+[proxy]
+enabled = false

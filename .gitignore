@@ -8,3 +8,6 @@ Makefile
 *.pem
 *.key
 *.crt
+
+# Air native developer cache and disposable output
+.air/

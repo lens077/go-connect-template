@@ -334,3 +334,14 @@ cd demo && go build ./...
 ## 许可证
 
 MIT License
+
+
+### Go 本地热重载（可选）
+
+`make dev` 保持原样；需要写代码后自动重新构建、重启服务时使用 `make air`。
+Air 固定 v1.65.1，首次运行仅在模块根 `.air/tools/` 安装并校验版本，不改全局工具或运行时依赖。
+生成的独立服务直接运行；monorepo 从生成的服务目录运行（共用模块根 Go 缓存和 Air 工具）。
+先准备原有开发依赖（按启用的 feature 启动本地 PostgreSQL/Redis 等）；Air 不启动容器、不接配置中心、不部署。
+默认读取服务的 `configs/dev.yml`；可用 `AIR_CONFIG=configs/local.yml make air` 选择开发文件，
+用其中的 `server.addr` 设置不同端口。冲突时直接拒绝，不结束任何现有服务。
+保存 Go/SQL/模板/配置源文件触发重建，构建失败会停止旧进程，修复后自动恢复；Ctrl+C 回收当前进程及临时二进制。

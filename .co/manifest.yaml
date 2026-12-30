@@ -18,6 +18,7 @@ module: github.com/lens077/go-connect-template
 # 不得与任何 feature 的 files 或 example.keep 重叠(那是写矛盾了,CLI 加载即报错)。
 # .git 与 .co/ 由 CLI 天然跳过,不用写在这里。
 exclude:
+  - .air      # 本地开发缓存绝不进生成物
   - TODO.md   # 模板的改造记录:「Meilisearch 二选一」「kit 收敛」对 cart 服务毫无意义
 
 # 模板里 SERVICE_NAME 之类的占位默认值,生成时按服务名替换
