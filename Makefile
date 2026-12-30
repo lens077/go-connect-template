@@ -43,6 +43,11 @@ dev-file:
 	CONFIG_FILE=configs/dev.yml \
 	go run cmd/server/main.go
 
+# Opt-in native development loop; make dev remains unchanged.
+.PHONY: air
+air:
+	bash tools/air/dev.sh org-service-v1
+
 # +co:begin config-configcenter
 # 经 CONFIG_SOURCE_FILE 的 selector 从 Config Center 拉 Bootstrap。
 # 首次使用先复制 example,只在被忽略的 source.dev.yaml 里填机器 token:

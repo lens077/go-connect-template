@@ -41,6 +41,11 @@ dev:
 	CONFIG_FILE=configs/dev.yml \
 	go run cmd/server/main.go
 
+# Opt-in native development loop; make dev remains unchanged.
+.PHONY: air
+air:
+	bash tools/air/dev.sh "{{.ServiceName}}"
+
 # +co:begin config-configcenter
 .PHONY: dev-cc
 # 首次使用先复制 example,只在被忽略的 source.dev.yaml 里填机器 token:
