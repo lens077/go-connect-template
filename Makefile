@@ -143,3 +143,11 @@ docker-deployx:
 .PHONY: docker-run
 docker-run:
 	docker compose up -d
+
+# Web products run this after the frontend build, before the publish step.
+# The API-only template has no public asset directory until one is configured.
+WEB_PLATFORM ?= static
+.PHONY: web-security-artifact
+web-security-artifact:
+	@test -n "$(WEB_PUBLIC_DIR)" || { echo "UNKNOWN: WEB_PUBLIC_DIR has not been configured"; exit 2; }
+	python3 scripts/web-security-check.py artifact "$(WEB_PUBLIC_DIR)" --platform "$(WEB_PLATFORM)"

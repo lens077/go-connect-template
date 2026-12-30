@@ -345,3 +345,12 @@ Air 固定 v1.65.1，首次运行仅在模块根 `.air/tools/` 安装并校验�
 默认读取服务的 `configs/dev.yml`；可用 `AIR_CONFIG=configs/local.yml make air` 选择开发文件，
 用其中的 `server.addr` 设置不同端口。冲突时直接拒绝，不结束任何现有服务。
 保存 Go/SQL/模板/配置源文件触发重建，构建失败会停止旧进程，修复后自动恢复；Ctrl+C 回收当前进程及临时二进制。
+
+## Web 产物发布门禁
+
+生成的服务包含 `scripts/web-security-check.py`。为产品加入 Web 前端后，将
+`make web-security-artifact WEB_PUBLIC_DIR=dist WEB_PLATFORM=edgeone` 接在真实前端构建之后和上传之前。
+`WEB_PLATFORM` 支持 `static`、`edgeone` 和 `cloudflare`，按实际发布入口设置。
+CI 验证公开文件可通过且误入的凭据文件被阻断。API 模板没有 Web 发布目录时记为 UNKNOWN。
+启用公网发布后，在真实 HTTPS 入口运行 `python3 scripts/web-security-check.py http https://example.invalid/`，
+把占位域名替换成已绑定的域名，并按既有 Harness 记录运行证据和遗留任务。
