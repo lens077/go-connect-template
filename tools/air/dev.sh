@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-version=v1.65.1
+version=v1.69.0
 name=${1:-}
 [[ "$name" =~ ^[a-z][a-z0-9_-]*$ ]] || { echo "air: invalid service name" >&2; exit 2; }
 service_dir=$(cd "$(dirname "$0")/../.." && pwd -P)

@@ -5,7 +5,7 @@ env_files = []
 
 [build]
 cmd = "go build -o __SESSION__/server ./__SERVICE__/cmd/server"
-# Air v1.65.1 removes its entrypoint on rebuild/shutdown. Only the
+# Air v1.69.0 removes its entrypoint on rebuild/shutdown. Only the
 # disposable binary is an entrypoint; the tracked launcher survives errors.
 entrypoint = ["./__SESSION__/server"]
 full_bin = "exec bash ./__SERVICE__/tools/air/run-service.sh __SERVICE__ __SESSION__"

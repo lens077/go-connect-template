@@ -75,6 +75,7 @@ example:
     - internal/data/search.go
     - internal/service/search.go
     - internal/data/migrations/00001_products.sql
+    - internal/data/migrations/00002_catalog_products.sql
     - internal/data/queries/products.sql
     - internal/data/models/models.go
     - internal/data/models/products.sql.go

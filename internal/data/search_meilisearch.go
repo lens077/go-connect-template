@@ -47,13 +47,13 @@ func newMeilisearchCatalog(bootstrap *conf.Bootstrap, logger *zap.Logger) (Searc
 
 func (c *meilisearchCatalog) EnsureIndex(ctx context.Context, index string) error {
 	index = c.indexName(index)
-	if _, err := c.client.Index(index).FetchInfoWithContext(ctx); err == nil {
+	if _, err := c.client.Index(index).FetchInfo(ctx); err == nil {
 		return nil
 	} else if !isMeilisearchNotFound(err) {
 		return fmt.Errorf("check meilisearch index %q: %w", index, err)
 	}
 
-	task, err := c.client.CreateIndexWithContext(ctx, &meilisearch.IndexConfig{
+	task, err := c.client.CreateIndex(ctx, &meilisearch.IndexConfig{
 		Uid:        index,
 		PrimaryKey: "id",
 	})
@@ -68,7 +68,7 @@ func (c *meilisearchCatalog) EnsureIndex(ctx context.Context, index string) erro
 
 func (c *meilisearchCatalog) IndexProduct(ctx context.Context, index string, product CatalogProduct) error {
 	index = c.indexName(index)
-	task, err := c.client.Index(index).AddDocumentsWithContext(
+	task, err := c.client.Index(index).AddDocuments(
 		ctx,
 		[]CatalogProduct{product},
 		&meilisearch.DocumentOptions{PrimaryKey: meilisearch.StringPtr("id")},
@@ -84,7 +84,7 @@ func (c *meilisearchCatalog) IndexProduct(ctx context.Context, index string, pro
 
 func (c *meilisearchCatalog) SearchProducts(ctx context.Context, index, query string) ([]CatalogProduct, error) {
 	index = c.indexName(index)
-	res, err := c.client.Index(index).SearchWithContext(ctx, query, &meilisearch.SearchRequest{
+	res, err := c.client.Index(index).Search(ctx, query, &meilisearch.SearchRequest{
 		AttributesToRetrieve: []string{
 			"id", "name", "spu_code", "price", "status", "main_media_url", "quantity",
 		},
@@ -105,14 +105,14 @@ func (c *meilisearchCatalog) SearchProducts(ctx context.Context, index, query st
 }
 
 func (c *meilisearchCatalog) Health(ctx context.Context) error {
-	health, err := c.client.HealthWithContext(ctx)
+	health, err := c.client.Health(ctx)
 	if err != nil {
 		return fmt.Errorf("meilisearch health request failed: %w", err)
 	}
 	if health.Status != "available" {
 		return fmt.Errorf("meilisearch returned health status %q", health.Status)
 	}
-	if _, err := c.client.Index(c.defaultIndex).FetchInfoWithContext(ctx); err != nil {
+	if _, err := c.client.Index(c.defaultIndex).FetchInfo(ctx); err != nil {
 		return fmt.Errorf("meilisearch index %q is not ready: %w", c.defaultIndex, err)
 	}
 	return nil
@@ -124,7 +124,7 @@ func (c *meilisearchCatalog) Close() {
 }
 
 func (c *meilisearchCatalog) waitForTask(ctx context.Context, uid int64) error {
-	task, err := c.client.WaitForTaskWithContext(ctx, uid, 50*time.Millisecond)
+	task, err := c.client.WaitForTask(ctx, uid, 50*time.Millisecond)
 	if err != nil {
 		return err
 	}
