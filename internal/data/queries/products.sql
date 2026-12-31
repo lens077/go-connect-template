@@ -4,7 +4,7 @@
 --   :exec  不返回行
 --   :execrows 返回受影响行数(用于判断 UPDATE/DELETE 是否命中)
 --
--- 这是随模板附带的示例,对应 schema/0001_products.sql。
+-- 这是随模板附带的示例,对应 migrations/00002_catalog_products.sql。
 -- co new 默认会连同示例资源一起删掉(--keep-example 可保留)。
 
 -- name: GetProduct :one

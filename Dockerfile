@@ -1,4 +1,4 @@
-ARG GO_IMAGE=golang:1.27.5-alpine3.24
+ARG GO_IMAGE=golang:1.27.5-alpine3.25
 FROM --platform=$BUILDPLATFORM ${GO_IMAGE} AS compile
 
 ARG TARGETOS=linux
@@ -33,10 +33,10 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     chmod +x /app/service
 
 # 最终镜像部分
-FROM alpine:3.22 AS final
+FROM alpine:3.25.1 AS final
 
 # 安装必要的依赖
-RUN apk add --no-cache libc6-compat
+RUN apk upgrade --no-cache && apk add --no-cache libc6-compat
 
 # 创建非root用户
 RUN addgroup -g 1000 appuser && adduser -u 1000 -G appuser -D appuser
