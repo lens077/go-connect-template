@@ -1,6 +1,6 @@
 # 默认值
 VERSION ?= dev
-GOIMAGE ?= golang:1.26.5-alpine3.22
+GOIMAGE ?= golang:1.27.5-alpine3.24
 GOOS ?= linux
 GOARCH ?= arm64
 CGOENABLED ?= 0
@@ -97,7 +97,7 @@ docker-build:
       -t ecommerce/$(SERVICE):dev \
       --build-arg SERVICE=$(SERVICE) \
       --build-arg CGOENABLED=0 \
-      --build-arg GOIMAGE=golang:1.25.8-alpine3.22 \
+      --build-arg GO_IMAGE=$(GOIMAGE) \
       --build-arg GOOS=linux \
       --build-arg GOARCH=amd64 \
       --build-arg VERSION=dev \
@@ -133,7 +133,7 @@ docker-deployx:
 	  -t $(REGISTER)/$(REPOSITORY):$(VERSION) \
 	  --build-arg SERVICE=$(SERVICE) \
 	  --build-arg CGOENABLED=$(CGOENABLED) \
-	  --build-arg GOIMAGE=$(GOIMAGE) \
+	  --build-arg GO_IMAGE=$(GOIMAGE) \
 	  --build-arg VERSION=$(VERSION) \
 	  --platform $(ARM64),$(AMD64) \
 	  --push \
