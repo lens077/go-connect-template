@@ -13,7 +13,7 @@ co new cart --module github.com/acme/shop --yes
 
 ## 技术栈
 
-- **语言**: Go 1.26+
+- **语言**: Go 1.27.5+
 - **RPC 框架**: Connect (connectrpc.com)
 - **依赖注入**: Uber FX
 - **数据库**: PostgreSQL (pgx/v5 + sqlc)

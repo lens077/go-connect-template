@@ -3,7 +3,7 @@
 # 只把服务目录当上下文就 COPY 不到公共包。
 # 配套的 make docker-build 里那句 cd ../.. 就是为此。
 
-ARG GOIMAGE=golang:1.26.5-alpine3.22
+ARG GOIMAGE=golang:1.27.5-alpine3.24
 FROM --platform=$BUILDPLATFORM ${GOIMAGE} AS compile
 
 ARG TARGETOS=linux
